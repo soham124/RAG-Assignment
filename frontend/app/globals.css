@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  /* Brutalist-archival: bone, jet, signal */
+  --bone:        #f2efe9;
+  --bone-deep:   #e6e1d6;
+  --bone-low:    #d8d2c4;
+  --jet:         #0a0a0a;
+  --jet-soft:    #2a2a2a;
+  --jet-mute:    #6e6e6e;
+  --rule:        #0a0a0a;
+  --rule-low:    #b8b1a1;
+  --signal:      #c8341e;
+  --signal-low:  #e8b5ad;
+}
+
+@theme inline {
+  --color-bone:       var(--bone);
+  --color-bone-deep:  var(--bone-deep);
+  --color-bone-low:   var(--bone-low);
+  --color-jet:        var(--jet);
+  --color-jet-soft:   var(--jet-soft);
+  --color-jet-mute:   var(--jet-mute);
+  --color-rule:       var(--rule);
+  --color-rule-low:   var(--rule-low);
+  --color-signal:     var(--signal);
+  --color-signal-low: var(--signal-low);
+
+  --font-mono:    var(--font-mono-stack);
+  --font-display: var(--font-display-stack);
+}
+
+html, body {
+  background: var(--bone);
+  color: var(--jet);
+  font-family: var(--font-mono-stack);
+  font-feature-settings: "ss01", "cv02";
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hard mono for tabular work */
+.mono { font-family: var(--font-mono-stack); }
+
+/* Display serif for the rare large title */
+.display {
+  font-family: var(--font-display-stack);
+  letter-spacing: -0.025em;
+  font-feature-settings: "ss02", "ss03";
+}
+
+/* Hairline rules everywhere — 1px solid jet */
+.rule       { border-color: var(--rule); }
+.rule-low   { border-color: var(--rule-low); }
+
+/* ========== motion ========== */
+
+/* Per-line stagger on initial paint */
+@keyframes lineUp {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.line-up { animation: lineUp 0.28s steps(6, end) both; }
+
+/* Caret blink — used wherever we want a "live" feeling */
+@keyframes caret {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret::after {
+  content: "▮";
+  display: inline-block;
+  margin-left: 0.15em;
+  color: var(--signal);
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Indexing spinner — rotating bracket */
+@keyframes spin-bracket {
+  0%   { content: "[ /]"; }
+  25%  { content: "[ -]"; }
+  50%  { content: "[ \\]"; }
+  75%  { content: "[ |]"; }
+  100% { content: "[ /]"; }
+}
+.bracket-spin::before {
+  content: "[ /]";
+  animation: spin-bracket 0.4s steps(4) infinite;
+}
+
+/* "Tape" stripe — used as section dividers */
+.tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--jet) 0 1px,
+    transparent 1px 6px
+  );
+}
+
+/* Scrollbar — minimal */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bone); border-left: 1px solid var(--rule-low); }
+::-webkit-scrollbar-thumb { background: var(--jet); }
+::-webkit-scrollbar-thumb:hover { background: var(--signal); }
+
+/* ========== prose for the assistant reply ========== */
+.prose-archive {
+  font-family: var(--font-mono-stack);
+  color: var(--jet);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.prose-archive h1, .prose-archive h2, .prose-archive h3 {
+  font-family: var(--font-mono-stack);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+  margin: 1.6em 0 0.5em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--rule);
+}
+.prose-archive p { margin: 0.8em 0; }
+.prose-archive code {
+  background: var(--jet);
+  color: var(--bone);
+  padding: 0.05em 0.4em;
+  font-size: 12px;
+}
+.prose-archive pre {
+  background: var(--jet);
+  color: var(--bone);
+  padding: 0.9em 1em;
+  margin: 0.8em 0;
+  border-left: 4px solid var(--signal);
+  overflow-x: auto;
+  font-size: 12px;
+}
+.prose-archive pre code { background: transparent; padding: 0; }
+.prose-archive ul, .prose-archive ol { margin: 0.7em 0; padding-left: 1.5em; }
+.prose-archive ul { list-style: none; }
+.prose-archive ul > li::before {
+  content: "—";
+  display: inline-block;
+  width: 1.2em;
+  margin-left: -1.2em;
+  color: var(--signal);
+}
+.prose-archive ol { list-style-type: decimal-leading-zero; }
+.prose-archive ol > li::marker { color: var(--jet-mute); }
+.prose-archive strong { font-weight: 600; }
+.prose-archive em { font-style: normal; background: var(--bone-deep); padding: 0 0.2em; }
+.prose-archive blockquote {
+  border-left: 4px solid var(--signal);
+  padding: 0.4em 0 0.4em 0.9em;
+  margin: 0.9em 0;
+  color: var(--jet-soft);
+  background: var(--bone-deep);
+}
+
+/* Selection */
+::selection { background: var(--signal); color: var(--bone); }
+
+/* Crosshair cursor on dropzone */
+.cur-crosshair { cursor: crosshair; }
+
+/* Disable italics globally — we don't use them in this aesthetic */
+em, i, .italic { font-style: normal; }
