@@ -22,7 +22,7 @@ backend and Next.js 16 on the frontend.
 |----------|------------------------------------------------------|
 | Frontend | hosted on Vercel — see your Vercel dashboard         |
 | Backend  | https://rag-assignment-xiqg.onrender.com             |
-| Source   | https://github.com/dibyo10/RAG_Assignment            |
+| Source   | https://github.com/soham124/RAG-Assignment           |
 
 The backend runs on Render's free tier. The first request after a quiet spell
 takes ~60 seconds to wake the dyno — the frontend shows a banner about this.
